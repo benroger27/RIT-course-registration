@@ -151,9 +151,19 @@
             margin-bottom: 5px;
         }
 
+        .course-meta {
+            display: flex;
+            gap: 15px;
+            margin-top: 8px;
+            font-size: 0.9em;
+        }
+
         .course-dept {
             color: #999999;
-            font-size: 0.9em;
+        }
+
+        .course-time {
+            color: #ff9933;
         }
 
         .right-panel {
@@ -162,7 +172,7 @@
             gap: 20px;
         }
 
-        .details-section, .schedule-section {
+        .details-section, .schedule-section, .calendar-section {
             background-color: #2a2a2a;
             padding: 25px;
             border-radius: 10px;
@@ -193,7 +203,7 @@
             line-height: 1.6;
         }
 
-        .add-btn {
+        .add-btn, .finalize-btn {
             background: linear-gradient(135deg, #ff6600, #cc5200);
             color: #ffffff;
             border: none;
@@ -207,7 +217,7 @@
             transition: all 0.3s ease;
         }
 
-        .add-btn:hover {
+        .add-btn:hover, .finalize-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 6px 12px rgba(255, 102, 0, 0.4);
         }
@@ -249,6 +259,12 @@
             margin-top: 3px;
         }
 
+        .schedule-time {
+            color: #ff9933;
+            font-size: 0.85em;
+            margin-top: 3px;
+        }
+
         .schedule-credits {
             background-color: #ff6600;
             color: #000000;
@@ -284,6 +300,76 @@
             font-weight: bold;
         }
 
+        .conflict-warning {
+            background-color: #cc0000;
+            color: #ffffff;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        .conflict-warning.show {
+            display: block;
+        }
+
+        /* Calendar Styles */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: 60px repeat(5, 1fr);
+            gap: 2px;
+            margin-top: 15px;
+            background-color: #1a1a1a;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .calendar-header {
+            background-color: #ff6600;
+            color: #000000;
+            padding: 10px 5px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+
+        .time-label {
+            background-color: #3a3a3a;
+            padding: 8px 5px;
+            text-align: center;
+            font-size: 0.75em;
+            color: #ff9933;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calendar-cell {
+            background-color: #2a2a2a;
+            min-height: 50px;
+            padding: 5px;
+            position: relative;
+            border: 1px solid #3a3a3a;
+        }
+
+        .calendar-event {
+            background: linear-gradient(135deg, #ff6600, #cc5200);
+            padding: 5px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            margin-bottom: 2px;
+            color: #ffffff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .calendar-event:hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 4px rgba(255, 102, 0, 0.5);
+        }
+
         .empty-state {
             text-align: center;
             color: #999999;
@@ -297,9 +383,91 @@
             padding: 40px 20px;
         }
 
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow-y: auto;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: #2a2a2a;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border: 2px solid #ff6600;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2em;
+            color: #ff6600;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .close-btn:hover {
+            color: #ff9933;
+        }
+
+        .final-schedule-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .final-schedule-header h2 {
+            color: #ff6600;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .schedule-summary {
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #ff6600;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #ff6600;
+        }
+
         @media (max-width: 1024px) {
             .main-content {
                 grid-template-columns: 1fr;
+            }
+
+            .calendar-grid {
+                font-size: 0.85em;
             }
         }
 
@@ -311,13 +479,18 @@
             .filter-btn {
                 width: 100%;
             }
+
+            .calendar-grid {
+                grid-template-columns: 50px repeat(5, 1fr);
+                font-size: 0.7em;
+            }
         }
     </style>
 </head>
 <body>
     <header>
         <h1>RIT Course Catalog</h1>
-        <p class="subtitle">Browse and Build Your Schedule</p>
+        <p class="subtitle">Browse, Build, and Schedule Your Courses</p>
     </header>
 
     <div class="container">
@@ -343,11 +516,43 @@
                     <div class="schedule-list" id="scheduleList">
                         <div class="empty-state">No courses added yet</div>
                     </div>
+                    <div class="conflict-warning" id="conflictWarning">
+                        ⚠️ Time conflict detected in your schedule!
+                    </div>
                     <div class="total-credits" id="totalCredits" style="display: none;">
                         Total Credits: <span id="creditCount">0</span>
                     </div>
+                    <button class="finalize-btn" id="finalizeBtn" style="display: none;">
+                        View Final Schedule & Calendar
+                    </button>
+                </div>
+
+                <div class="calendar-section">
+                    <h2 class="section-title">Weekly Calendar</h2>
+                    <div id="calendarView">
+                        <div class="placeholder">Add courses to see your schedule</div>
+                    </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Final Schedule Modal -->
+    <div id="finalScheduleModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeFinalSchedule()">&times;</span>
+            <div class="final-schedule-header">
+                <h2>Final Course Schedule</h2>
+                <p style="color: #cccccc;">Your Complete Academic Plan</p>
+            </div>
+            
+            <div class="schedule-summary" id="finalSummary"></div>
+            
+            <h3 style="color: #ff6600; margin-bottom: 15px;">Weekly Calendar View</h3>
+            <div id="finalCalendar"></div>
+            
+            <h3 style="color: #ff6600; margin: 30px 0 15px 0;">Course List</h3>
+            <div id="finalCourseList"></div>
         </div>
     </div>
 
