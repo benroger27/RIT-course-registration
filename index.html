@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIT Course Catalog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff6600, #cc5200);
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .left-panel {
+            background-color: #2a2a2a;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .filter-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            border: 2px solid #ff6600;
+        }
+
+        .filter-section h3 {
+            color: #ff6600;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background-color: #3a3a3a;
+            color: #ffffff;
+            border: 2px solid #ff6600;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background-color: #ff6600;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255, 102, 0, 0.4);
+        }
+
+        .filter-btn.active {
+            background-color: #ff6600;
+            font-weight: bold;
+        }
+
+        .course-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .course-card {
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ff6600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            background-color: #333333;
+            border-left-width: 6px;
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(255, 102, 0, 0.3);
+        }
+
+        .course-card.selected {
+            background-color: #2d2d2d;
+            border-left-color: #ffaa00;
+        }
+
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .course-code {
+            color: #ff6600;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .course-credits {
+            background-color: #ff6600;
+            color: #000000;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .course-title {
+            font-size: 1.05em;
+            margin-bottom: 5px;
+        }
+
+        .course-dept {
+            color: #999999;
+            font-size: 0.9em;
+        }
+
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .details-section, .schedule-section {
+            background-color: #2a2a2a;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title {
+            color: #ff6600;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff6600;
+        }
+
+        .detail-group {
+            margin-bottom: 20px;
+        }
+
+        .detail-label {
+            color: #ff6600;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 0.95em;
+        }
+
+        .detail-content {
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, #ff6600, #cc5200);
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 102, 0, 0.4);
+        }
+
+        .add-btn:disabled {
+            background: #666666;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .schedule-item {
+            background-color: #1a1a1a;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid #ff6600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .schedule-info {
+            flex: 1;
+        }
+
+        .schedule-code {
+            color: #ff6600;
+            font-weight: bold;
+        }
+
+        .schedule-title {
+            color: #cccccc;
+            font-size: 0.9em;
+            margin-top: 3px;
+        }
+
+        .schedule-credits {
+            background-color: #ff6600;
+            color: #000000;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .remove-btn {
+            background-color: #cc0000;
+            color: #ffffff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background-color: #ff0000;
+        }
+
+        .total-credits {
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff6600, #cc5200);
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #999999;
+            padding: 40px 20px;
+            font-style: italic;
+        }
+
+        .placeholder {
+            text-align: center;
+            color: #999999;
+            padding: 40px 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .filter-buttons {
+                flex-direction: column;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>RIT Course Catalog</h1>
+        <p class="subtitle">Browse and Build Your Schedule</p>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="filter-section">
+                    <h3>Filter by Department</h3>
+                    <div class="filter-buttons" id="filterButtons"></div>
+                </div>
+
+                <h2 class="section-title">Available Courses</h2>
+                <div class="course-list" id="courseList"></div>
+            </div>
+
+            <div class="right-panel">
+                <div class="details-section" id="detailsSection">
+                    <h2 class="section-title">Course Details</h2>
+                    <div class="placeholder">Select a course to view details</div>
+                </div>
+
+                <div class="schedule-section">
+                    <h2 class="section-title">My Schedule</h2>
+                    <div class="schedule-list" id="scheduleList">
+                        <div class="empty-state">No courses added yet</div>
+                    </div>
+                    <div class="total-credits" id="totalCredits" style="display: none;">
+                        Total Credits: <span id="creditCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
